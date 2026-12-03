@@ -17,7 +17,7 @@ export const createClient = (
           coockieToSet.forEach(({ name, value, options }) =>
             cookieStore.set(name, value, options),
           );
-        } catch (err) {}
+        } catch {}
       },
     },
   });
