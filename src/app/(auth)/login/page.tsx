@@ -33,7 +33,6 @@ export default function LoginPage() {
     router.push("/dashboard");
     router.refresh();
   }
-
   return (
     <main className="flex min-h-screen items-center justify-center bg-neutral-950 p-4 text-neutral-100">
       <form
@@ -75,7 +74,7 @@ export default function LoginPage() {
 
         <button
           className="w-full rounded-lg bg-neutral-300 cursor-pointer px-4 py-2 text-sm font-medium text-neutral-950 transition hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-50"
-          disabled={isLoading || errorMsg}
+          disabled={isLoading}
           type="submit"
         >
           {isLoading ? "Входимо..." : "Увійти"}
