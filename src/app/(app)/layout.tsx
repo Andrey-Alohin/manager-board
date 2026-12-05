@@ -3,22 +3,12 @@ import UserBar from "@/components/UserBar/UserBar";
 import Link from "next/link";
 import { ReactNode, Suspense } from "react";
 
-async function AuthenticatedShell({ children }: { children: ReactNode }) {
+function AuthenticatedShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen bg-neutral-950 text-neutral-100">
       <aside className="flex w-60 flex-col justify-between border-r border-neutral-800 bg-neutral-900/60 p-4">
         <div className="space-y-6">
-          <Suspense
-            fallback={
-              <div>
-                <p className="text-sm text-center">
-                  Завантажуємо данні користувача...
-                </p>
-              </div>
-            }
-          >
-            <UserBar />
-          </Suspense>
+          <UserBar />
           <nav className="flex flex-col gap-1 text-sm">
             <Link
               href="/dashboard"
