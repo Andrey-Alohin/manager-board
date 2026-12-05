@@ -1,13 +1,11 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
-
-const supabaseURL = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+import { SUPABASE_CONFIG } from "../config/supabase";
 
 export const createClient = (
   cookieStore: Awaited<ReturnType<typeof cookies>>,
 ) => {
-  return createServerClient(supabaseURL!, supabaseKey!, {
+  return createServerClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.key, {
     cookies: {
       getAll() {
         return cookieStore.getAll();
