@@ -1,4 +1,3 @@
-import { type } from "os";
 import type { Database } from "./database.types";
 
 export type LocationRow = Database["public"]["Tables"]["locations"]["Row"];
