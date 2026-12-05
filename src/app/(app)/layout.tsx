@@ -9,14 +9,14 @@ import { LogoutButton } from "@/components/LogoutButton";
 
 async function AuthenticatedShell({ children }: { children: ReactNode }) {
   const cookie = await cookies();
-  const supabase = createClient(cookie);
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  //   const supabase = createClient(cookie);
+  //   const {
+  //     data: { user },
+  //   } = await supabase.auth.getUser();
 
-  if (!user) {
-    redirect("/login");
-  }
+  //   if (!user) {
+  //     redirect("/login");
+  //   }
 
   return (
     <div className="flex min-h-screen bg-neutral-950 text-neutral-100">
@@ -27,7 +27,7 @@ async function AuthenticatedShell({ children }: { children: ReactNode }) {
               Робоче місце
             </p>
             <p className="mt-1 truncate text-sm font-medium text-neutral-200">
-              {user.email}
+              {/* {user.email} */} емайл
             </p>
           </div>
 
