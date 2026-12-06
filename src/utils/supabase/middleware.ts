@@ -26,9 +26,11 @@ export const createClient = async (request: NextRequest) => {
           cookiesToSet.forEach(({ name, value, options }) =>
             supabaseResponse.cookies.set(name, value, options),
           );
-          Object.entries(headers).forEach(([key, value]) =>
-            supabaseResponse.headers.set(key, value),
-          );
+          if (headers) {
+            Object.entries(headers).forEach(([key, value]) =>
+              supabaseResponse.headers.set(key, value),
+            );
+          }
         },
       },
     },
@@ -49,7 +51,11 @@ export const createClient = async (request: NextRequest) => {
   if (user && pathname.startsWith("/login")) {
     const url = nextUrl.clone();
     url.pathname = "/dashboard";
-    return NextResponse.redirect(url, supabaseResponse);
+    const redirectedResponse = NextResponse.redirect(url);
+    supabaseResponse.cookies.getAll().forEach(({ name, value, ...options }) => {
+      redirectedResponse.cookies.set(name, value, options);
+    });
+    return redirectedResponse;
   }
 
   return supabaseResponse;

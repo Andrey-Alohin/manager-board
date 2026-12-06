@@ -1,7 +1,9 @@
 import { type NextRequest } from "next/server";
 import { createClient } from "./utils/supabase/middleware";
+import { console } from "inspector";
 
 export async function proxy(request: NextRequest) {
+  console.log("request", request);
   return await createClient(request);
 }
 
