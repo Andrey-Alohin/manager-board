@@ -5,8 +5,11 @@ export async function getAllLocations(
   supabaseClient: SupabaseClient<Database>,
 ) {
   const { data, error } = await supabaseClient.from("locations").select("*");
-  if (data) return data;
-  throw new Error(error.message);
+
+  if (error) {
+    throw new Error(error.message);
+  }
+  return data ?? [];
 }
 
 export async function getLocationById(
@@ -19,23 +22,23 @@ export async function getLocationById(
     .eq("id", id)
     .single();
 
-  if (!error) {
-    return data;
+  if (error) {
+    throw new Error(error.message);
   }
-  throw new Error(error.message);
+  return data;
 }
 
 export async function searchLocations(
   supabaseClient: SupabaseClient<Database>,
-  querry: string,
+  query: string,
 ) {
   const { data, error } = await supabaseClient
     .from("locations")
     .select("*")
-    .eq("name", querry);
+    .eq("name", query);
 
-  if (data && !error) {
-    return data;
+  if (error) {
+    throw new Error(error.message);
   }
-  throw new Error(error.message);
+  return data ?? [];
 }
