@@ -64,8 +64,10 @@ export function LocationsWorkspace({
   initialLocations,
 }: LocationsWorkspaceProps) {
   const router = useRouter();
+  const [region, setRegion] = useState("");
   const [name, setName] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [editingRegion, setEditingRegion] = useState("");
   const [editingName, setEditingName] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -86,13 +88,18 @@ export function LocationsWorkspace({
 
   function handleCreate(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const trimmedRegion = region.trim();
     const trimmedName = name.trim();
     if (!trimmedName) return;
 
     runMutation(async () => {
       const supabase = createClient();
-      const payload: LocationInsert = { name: trimmedName };
+      const payload: LocationInsert = {
+        region: trimmedRegion === "" ? null : trimmedRegion,
+        name: trimmedName,
+      };
       await createLocation(supabase, payload);
+      setRegion("");
       setName("");
     }, "Не вдалося створити локацію");
   }
@@ -105,7 +112,6 @@ export function LocationsWorkspace({
   }
 
   function handleToggleStatus(location: LocationRow) {
-    // Заміни назву поля статусу на фактичну зі схеми (наприклад, is_active або isActive)
     const nextStatus = !location.isActive;
     runMutation(async () => {
       const supabase = createClient();
@@ -115,30 +121,44 @@ export function LocationsWorkspace({
 
   function handleStartEdit(location: LocationRow) {
     setEditingId(location.id);
+    setEditingRegion(location.region ?? "");
     setEditingName(location.name);
   }
 
   function handleSaveEdit(e: FormEvent<HTMLFormElement>, id: string) {
     e.preventDefault();
+    const trimmedRegion = editingRegion.trim();
     const trimmedName = editingName.trim();
-    if (!trimmedName) return;
+    if (!trimmedRegion || !trimmedName) return;
 
     runMutation(async () => {
       const supabase = createClient();
-      await updateLocation(supabase, id, { name: trimmedName });
+      await updateLocation(supabase, id, {
+        region: trimmedRegion,
+        name: trimmedName,
+      });
       setEditingId(null);
+      setEditingRegion("");
       setEditingName("");
     }, "Не вдалося оновити локацію");
   }
 
   return (
     <div className="space-y-6">
-      <form onSubmit={handleCreate} className="flex gap-2">
+      <form onSubmit={handleCreate} className="flex flex-wrap gap-2">
+        <input
+          type="text"
+          value={region}
+          onChange={(e) => setRegion(e.target.value)}
+          placeholder="Регіон"
+          disabled={isPending}
+          className="rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm outline-none focus:border-neutral-500"
+        />
         <input
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Назва нової локації"
+          placeholder="Назва локації"
           disabled={isPending}
           className="rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm outline-none focus:border-neutral-500"
         />
@@ -166,18 +186,29 @@ export function LocationsWorkspace({
               {editingId === location.id ? (
                 <form
                   onSubmit={(e) => handleSaveEdit(e, location.id)}
-                  className="flex gap-2 rounded-lg border border-neutral-700 bg-neutral-900 p-3"
+                  className="flex flex-wrap gap-2 rounded-lg border border-neutral-700 bg-neutral-900 p-3"
                 >
+                  <input
+                    type="text"
+                    value={editingRegion}
+                    onChange={(e) => setEditingRegion(e.target.value)}
+                    placeholder="Регіон"
+                    disabled={isPending}
+                    className="flex-1 rounded border border-neutral-600 bg-neutral-950 px-2 py-1 text-sm"
+                  />
                   <input
                     type="text"
                     value={editingName}
                     onChange={(e) => setEditingName(e.target.value)}
+                    placeholder="Назва локації"
                     disabled={isPending}
                     className="flex-1 rounded border border-neutral-600 bg-neutral-950 px-2 py-1 text-sm"
                   />
                   <button
                     type="submit"
-                    disabled={isPending || !editingName.trim()}
+                    disabled={
+                      isPending || !editingRegion.trim() || !editingName.trim()
+                    }
                     className="rounded bg-white px-2.5 py-1 text-xs font-medium text-black"
                   >
                     Зберегти

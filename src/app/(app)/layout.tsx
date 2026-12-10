@@ -26,7 +26,7 @@ function AuthenticatedShell({ children }: { children: ReactNode }) {
               href="/locations"
               className="rounded-lg px-3 py-2 text-neutral-300 transition hover:bg-neutral-800 hover:text-white"
             >
-              Групи та локації
+              Локації
             </Link>
           </nav>
         </div>
