@@ -1,5 +1,6 @@
 import { Database } from "@/types/database.types";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { equal } from "assert";
 
 export async function getAllLocations(
   supabaseClient: SupabaseClient<Database>,
@@ -25,6 +26,17 @@ export async function getLocationById(
   if (error) {
     throw new Error(error.message);
   }
+  return data;
+}
+
+export async function getActiveLocations(
+  supabaseClient: SupabaseClient<Database>,
+) {
+  const { data, error } = await supabaseClient
+    .from("locations")
+    .select("*")
+    .eq("isActive", true);
+  if (error) throw new Error(error.message);
   return data;
 }
 
