@@ -1,12 +1,8 @@
 import { createClient } from "@/utils/supabase/server";
-import { io } from "next/cache";
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 export default async function UserBar() {
-  await io();
-  const cookie = await cookies();
-  const supabase = createClient(cookie);
+  const supabase = await createClient();
 
   const {
     data: { user },

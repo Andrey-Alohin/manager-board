@@ -1,54 +1,23 @@
 import LogoutButton from "@/components/LogoutButton/LogoutButton";
-import UserBar from "@/components/UserBar/UserBar";
-import Link from "next/link";
+import UserBar from "@/entities/user/ui/UserBar";
+import { SidebarNav } from "@/widgets/sidebar/ui/SidebarNav";
 import { ReactNode, Suspense } from "react";
 
-function AuthenticatedShell({ children }: { children: ReactNode }) {
+export default function AppLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen bg-neutral-950 text-neutral-100">
-      <aside className="flex w-60 flex-col justify-between border-r border-neutral-800 bg-neutral-900/60 p-4">
-        <div className="space-y-6">
-          <UserBar />
-          <nav className="flex flex-col gap-1 text-sm">
-            <Link
-              href="/dashboard"
-              className="rounded-lg px-3 py-2 text-neutral-300 transition hover:bg-neutral-800 hover:text-white"
-            >
-              Дашборд
-            </Link>
-            <Link
-              href="/turnover"
-              className="rounded-lg px-3 py-2 text-neutral-300 transition hover:bg-neutral-800 hover:text-white"
-            >
-              Пошук та оберт
-            </Link>
-            <Link
-              href="/locations"
-              className="rounded-lg px-3 py-2 text-neutral-300 transition hover:bg-neutral-800 hover:text-white"
-            >
-              Локації
-            </Link>
-          </nav>
+    <div className="flex flex-col min-h-screen bg-neutral-950 text-neutral-100 md:flex-row">
+      <aside className="flex flex-col gap-4 border-b border-neutral-800 bg-neutral-900/60 p-4 md:w-60 md:justify-between md:border-b-0 md:border-r">
+        <div className="space-y-4 md:space-y-6">
+          <Suspense fallback={<div className="h-10" />}>
+            <UserBar />
+          </Suspense>
+          <SidebarNav />
         </div>
 
         <LogoutButton />
       </aside>
 
-      <main className="flex-1 p-6">{children}</main>
+      <main className="flex-1 p-4 md:p-4">{children}</main>
     </div>
-  );
-}
-
-export default function AppLayout({ children }: { children: ReactNode }) {
-  return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-screen items-center justify-center bg-neutral-950 text-sm text-neutral-400">
-          Завантаження робочого місця...
-        </div>
-      }
-    >
-      <AuthenticatedShell>{children}</AuthenticatedShell>
-    </Suspense>
   );
 }
