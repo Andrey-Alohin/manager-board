@@ -7,7 +7,7 @@ interface LocationCardProps {
 }
 
 export function LocationCard({ location, actions }: LocationCardProps) {
-  const { name, region, isActive } = location;
+  const { name, region, is_active } = location;
   return (
     <article className="group flex flex-col justify-between gap-4 rounded-xl border border-neutral-800 bg-neutral-900/70 p-4 transition-colors hover:border-neutral-700 hover:bg-neutral-900">
       {/* Верхня частина: назва, бейдж групи та статус */}
@@ -16,9 +16,9 @@ export function LocationCard({ location, actions }: LocationCardProps) {
           <div className="flex items-center gap-2">
             <span
               className={`h-2 w-2 shrink-0 rounded-full ${
-                isActive ? "bg-emerald-500" : "bg-neutral-600"
+                is_active ? "bg-emerald-500" : "bg-neutral-600"
               }`}
-              title={isActive ? "Активна" : "Неактивна"}
+              title={is_active ? "Активна" : "Неактивна"}
             />
             <h3 className="truncate text-base font-medium text-neutral-100">
               {name}

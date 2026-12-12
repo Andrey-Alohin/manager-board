@@ -8,3 +8,4 @@ export {
   updateLocation,
   deleteLocation,
 } from "./api/mutations";
+export { LocationCard } from "./ui/LocationCard";
