@@ -1,6 +1,6 @@
-import { LocationInsert, LocationUpdate } from "@/types/app";
-import { Database } from "@/types/database.types";
-import { SupabaseClient } from "@supabase/supabase-js";
+import type { LocationInsert, LocationUpdate } from "@/types/app";
+import type { Database } from "@/types/database.types";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 export async function createLocation(
   supabaseClient: SupabaseClient<Database>,

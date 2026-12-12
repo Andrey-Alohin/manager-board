@@ -1,14 +1,16 @@
-import { Database } from "@/types/database.types";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/types/database.types";
 
 export async function getAllLocations(
   supabaseClient: SupabaseClient<Database>,
 ) {
-  const { data, error } = await supabaseClient.from("locations").select("*");
+  const { data, error } = await supabaseClient
+    .from("locations")
+    .select("*")
+    .order("created_at", { ascending: false });
 
-  if (error) {
-    throw new Error(error.message);
-  }
+  if (error) throw new Error(error.message);
+
   return data ?? [];
 }
 
@@ -22,9 +24,8 @@ export async function getLocationById(
     .eq("id", id)
     .single();
 
-  if (error) {
-    throw new Error(error.message);
-  }
+  if (error) throw new Error(error.message);
+
   return data;
 }
 
@@ -34,22 +35,24 @@ export async function getActiveLocations(
   const { data, error } = await supabaseClient
     .from("locations")
     .select("*")
-    .eq("isActive", true);
+    .eq("is_active", true)
+    .order("name");
   if (error) throw new Error(error.message);
-  return data;
+  return data ?? [];
 }
 
 export async function searchLocations(
   supabaseClient: SupabaseClient<Database>,
   query: string,
 ) {
+  const term = query.trim().replace(/[%_]/g, "\\$&");
+
   const { data, error } = await supabaseClient
     .from("locations")
     .select("*")
-    .eq("name", query);
+    .ilike("name", `${term}`);
 
-  if (error) {
-    throw new Error(error.message);
-  }
+  if (error) throw new Error(error.message);
+
   return data ?? [];
 }
