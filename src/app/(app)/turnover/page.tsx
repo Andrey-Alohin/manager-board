@@ -1,6 +1,6 @@
 import { getActiveLocations } from "@/entities/locations/api/queries";
 import { LocationCard } from "@/entities/locations/ui/LocationCard";
-import { createClient } from "@/utils/supabase/ser";
+import { createClient } from "@/utils/supabase/server";
 import { io } from "next/cache";
 
 export default async function TurnoverPage() {

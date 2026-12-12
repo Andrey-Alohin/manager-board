@@ -1,4 +1,4 @@
-import { createClient } from "@/utils/supabase/ser";
+import { createClient } from "@/utils/supabase/server";
 import { Suspense } from "react";
 
 export default async function Home() {

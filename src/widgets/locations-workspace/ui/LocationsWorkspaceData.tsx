@@ -1,5 +1,5 @@
 import { getAllLocations } from "@/entities/locations";
-import { createClient } from "@/utils/supabase/ser";
+import { createClient } from "@/utils/supabase/server";
 import { LocationsWorkspace } from "./LocationsWorkspace";
 
 export async function LocationsWorkspaceData() {

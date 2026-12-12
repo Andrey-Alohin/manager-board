@@ -1,11 +1,15 @@
-import { createServerClient } from "@supabase/ssr";
+import "server-only";
+import { cache } from "react";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
+import { createServerClient } from "@supabase/ssr";
 import { SUPABASE_CONFIG } from "../config/supabase";
-import { Database } from "@/types/database.types";
+import type { Database } from "@/types/database.types";
 
-export const createClient = (
-  cookieStore: Awaited<ReturnType<typeof cookies>>,
-) => {
+export const createClient = cache(async () => {
+  await connection();
+  const cookieStore = await cookies();
+
   return createServerClient<Database>(
     SUPABASE_CONFIG.url,
     SUPABASE_CONFIG.key,
@@ -14,14 +18,14 @@ export const createClient = (
         getAll() {
           return cookieStore.getAll();
         },
-        setAll(coockieToSet) {
+        setAll(cookiesToSet) {
           try {
-            coockieToSet.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options),
-            );
+            cookiesToSet.forEach(({ name, value, options }) => {
+              cookieStore.set(name, value, options);
+            });
           } catch {}
         },
       },
     },
   );
-};
+});
