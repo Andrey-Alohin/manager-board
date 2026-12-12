@@ -5,6 +5,12 @@ export const ROUTES = {
   locations: "/locations",
 } as const;
 
+export const NAV_ITEMS = [
+  { href: ROUTES.dashboard, label: "Дашборд" },
+  { href: ROUTES.turnover, label: "Пошук та оберт" },
+  { href: ROUTES.locations, label: "Локації" },
+];
+
 export const PUBLIC_ROUTES: string[] = [ROUTES.login];
 
 export const DEFAULT_AUTH_REDIRECT = ROUTES.dashboard;
