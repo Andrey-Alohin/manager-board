@@ -1,7 +1,7 @@
 import { createClient } from "@/utils/supabase/server";
 import { redirect } from "next/navigation";
 
-export default async function UserBar() {
+export async function UserBar() {
   const supabase = await createClient();
 
   const {
