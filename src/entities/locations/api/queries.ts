@@ -1,6 +1,5 @@
 import { Database } from "@/types/database.types";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { equal } from "assert";
 
 export async function getAllLocations(
   supabaseClient: SupabaseClient<Database>,

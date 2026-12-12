@@ -18,8 +18,10 @@ export type Database = {
         Row: {
           comment: string | null
           created_at: string
+          due_at: string | null
           id: string
           is_completed: boolean
+          position: number
           title: string
           turnover_id: string
           user_id: string
@@ -28,8 +30,10 @@ export type Database = {
         Insert: {
           comment?: string | null
           created_at?: string
+          due_at?: string | null
           id?: string
           is_completed?: boolean
+          position?: number
           title: string
           turnover_id: string
           user_id?: string
@@ -37,8 +41,10 @@ export type Database = {
         Update: {
           comment?: string | null
           created_at?: string
+          due_at?: string | null
           id?: string
           is_completed?: boolean
+          position?: number
           title?: string
           turnover_id?: string
           user_id?: string
@@ -53,11 +59,45 @@ export type Database = {
           },
         ]
       }
+      daily_snapshots: {
+        Row: {
+          created_at: string
+          day: string
+          forecast_pct: number | null
+          note: string | null
+          pending_estimate: number | null
+          system_forecast: number
+          target: number | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          day?: string
+          forecast_pct?: never
+          note?: string | null
+          pending_estimate?: number | null
+          system_forecast: number
+          target?: number | null
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          forecast_pct?: never
+          note?: string | null
+          pending_estimate?: number | null
+          system_forecast?: number
+          target?: number | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       locations: {
         Row: {
           created_at: string
           id: string
-          isActive: boolean | null
+          is_active: boolean | null
           name: string
           region: string | null
           user_id: string
@@ -66,7 +106,7 @@ export type Database = {
         Insert: {
           created_at?: string
           id?: string
-          isActive?: boolean | null
+          is_active?: boolean | null
           name: string
           region?: string | null
           user_id?: string
@@ -74,50 +114,90 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
-          isActive?: boolean | null
+          is_active?: boolean | null
           name?: string
           region?: string | null
           user_id?: string
         }
         Relationships: []
       }
+      monthly_plans: {
+        Row: {
+          month: string
+          target: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          month: string
+          target: number
+          user_id?: string
+        }
+        Update: {
+          month?: string
+          target?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       turnovers: {
         Row: {
+          actual_qty: number | null
           category: string
           client_type: string
+          completed_at: string | null
           created_at: string
           edrpou: string | null
+          expected_quantity: number | null
           id: string
+          in_system_at: string | null
           location_id: string | null
           notes: string | null
+          observed_days: number | null
+          observed_qty: number | null
           phone: string | null
+          prev_month_qty: number | null
           quantity: number
           status: string
           user_id: string
         }
         ComputedFields: never
         Insert: {
+          actual_qty?: number | null
           category: string
           client_type: string
+          completed_at?: string | null
           created_at?: string
           edrpou?: string | null
+          expected_quantity?: number | null
           id?: string
+          in_system_at?: string | null
           location_id?: string | null
           notes?: string | null
+          observed_days?: number | null
+          observed_qty?: number | null
           phone?: string | null
+          prev_month_qty?: number | null
           quantity?: number
           status?: string
           user_id?: string
         }
         Update: {
+          actual_qty?: number | null
           category?: string
           client_type?: string
+          completed_at?: string | null
           created_at?: string
           edrpou?: string | null
+          expected_quantity?: number | null
           id?: string
+          in_system_at?: string | null
           location_id?: string | null
           notes?: string | null
+          observed_days?: number | null
+          observed_qty?: number | null
           phone?: string | null
+          prev_month_qty?: number | null
           quantity?: number
           status?: string
           user_id?: string
@@ -137,7 +217,25 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      estimate_range: {
+        Args: {
+          p_days_left: number
+          p_observed_days: number
+          p_observed_qty: number
+          p_prev_month_qty?: number
+        }
+        Returns: {
+          confidence: string
+          expected: number
+          high: number
+          low: number
+        }[]
+      }
+      pending_estimate: { Args: Record<PropertyKey, never>; Returns: number }
+      save_snapshot: {
+        Args: { p_is_percent?: boolean; p_note?: string; p_value: number }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never
