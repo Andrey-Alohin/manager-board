@@ -3,13 +3,7 @@ import type {
   TurnoverWithChecklist,
 } from "@/entities/turnover";
 import type { ReactNode } from "react";
-
-const STATUS_LABEL: Record<TurnoverStatus, string> = {
-  new: "Новий",
-  in_progress: "В роботі",
-  completed: "Підкріплено",
-  rejected: "Відхилено",
-};
+import { TURNOVER_STATUS_lABEL } from "../model/status";
 
 interface TurnoverCardProps {
   turnover: TurnoverWithChecklist;
@@ -32,7 +26,8 @@ export function TurnoverCard({ turnover, children }: TurnoverCardProps) {
           </p>
         </div>
         <span className="shrink-0 rounded bg-neutral-800 px-2 py-0.5 text-xs">
-          {STATUS_LABEL[turnover.status as TurnoverStatus] ?? turnover.status}
+          {TURNOVER_STATUS_lABEL[turnover.status as TurnoverStatus] ??
+            turnover.status}
         </span>
       </header>
       <p className="text-xs text-neutral-400">
