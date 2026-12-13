@@ -1,3 +1,4 @@
+"use client";
 import { ActionResult } from "@/types/app";
 import { useState, useTransition } from "react";
 
