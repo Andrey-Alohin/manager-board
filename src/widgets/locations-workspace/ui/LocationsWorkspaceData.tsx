@@ -13,7 +13,7 @@ export async function LocationsWorkspaceData() {
       {locations.length === 0 ? (
         <p className="text-sm text-neutral-400">Локацій поки що немає.</p>
       ) : (
-        <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-1">
+        <ul className="grid gap-2 grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3">
           {locations.map((location) => (
             <li key={location.id}>
               <LocationItem location={location} />

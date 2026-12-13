@@ -22,7 +22,7 @@ export function LocationItem({ location }: { location: LocationRow }) {
     <LocationCard
       location={location}
       actions={
-        <div>
+        <div className="flex felx-wrap items-center gap-2 pt-2">
           <button
             type="button"
             onClick={() => setIsEditing(true)}
