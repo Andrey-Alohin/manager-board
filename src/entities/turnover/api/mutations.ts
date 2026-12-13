@@ -55,3 +55,17 @@ export async function deleteTurnover(supabaseClient: Client, id: string) {
   if (error) throw toTurnoverError(error);
   if (!data?.length) throw new Error("Оберт уже видалено або недоступний");
 }
+
+export async function setChecklistItemCompleted(
+  supabaseClient: Client,
+  id: string,
+  isCompleted: boolean,
+) {
+  const { data, error } = await supabaseClient
+    .from("checklist_items")
+    .update({ is_completed: isCompleted })
+    .eq("id", id)
+    .select("id");
+  if (error) throw new Error(error.message);
+  if (!data?.length) throw new Error("Пункт не знайдено");
+}

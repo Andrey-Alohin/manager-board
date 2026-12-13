@@ -3,6 +3,7 @@ export {
   createTurnover,
   updateTurnover,
   deleteTurnover,
+  setChecklistItemCompleted,
 } from "./api/mutations";
 export type {
   TurnoverInsert,
