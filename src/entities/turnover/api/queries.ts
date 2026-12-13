@@ -23,7 +23,7 @@ export async function getTurnovers(
     .from("turnovers")
     .select(TURNOVER_SELECT)
     .order("created_at", { ascending: false })
-    .order("position", { referencedTable: "checklsit_items" });
+    .order("position", { referencedTable: "checklist_items" });
 
   if (statuses?.length) query = query.in("status", statuses);
   const term = search?.trim().replace(/[,()%_]/g, "");
