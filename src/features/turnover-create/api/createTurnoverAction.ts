@@ -32,7 +32,7 @@ export async function createTurnoverAction(
   }
 
   const category = input.category.trim();
-  if (category) return { error: "Вкажіть категорію" };
+  if (!category) return { error: "Вкажіть категорію" };
 
   const prevMonthQty = parseCount(input.prev_month_qty);
   const observedQty = parseCount(input.observed_qty);
