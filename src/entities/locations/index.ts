@@ -9,3 +9,4 @@ export {
   deleteLocation,
 } from "./api/mutations";
 export { LocationCard } from "./ui/LocationCard";
+export type { LocationInsert, LocationRow, LocationUpdate } from "@/types/app";

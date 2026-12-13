@@ -29,3 +29,5 @@ export interface TypedTurnover extends Omit<
   client_type: ClientType;
   status: TurnoverStatus;
 }
+
+export type ActionResult = { error?: string };
