@@ -12,3 +12,4 @@ export type {
   TurnoverUpdate,
   ClientType,
 } from "@/types/app";
+export { TurnoverCard } from "./ui/TurnoverCard";

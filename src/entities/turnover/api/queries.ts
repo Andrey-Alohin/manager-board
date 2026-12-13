@@ -7,7 +7,7 @@ type Client = SupabaseClient<Database>;
 const TURNOVER_SELECT = `
     *,
     location:locations(id, name, region),
-    checklist_items(id, title, is_completed, postion, due_at)
+    checklist_items(id, title, is_completed, position, due_at)
 `;
 
 type GetTurnoverOptions = {
