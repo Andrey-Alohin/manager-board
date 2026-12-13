@@ -13,3 +13,4 @@ export type {
   ClientType,
 } from "@/types/app";
 export { TurnoverCard } from "./ui/TurnoverCard";
+export { TURNOVER_STATUS_lABEL, isTurnoverStatus } from "./model/status";
