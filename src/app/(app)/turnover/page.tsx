@@ -1,16 +1,19 @@
-import { getActiveLocations } from "@/entities/locations/api/queries";
-import { LocationCard } from "@/entities/locations/ui/LocationCard";
-import { createClient } from "@/utils/supabase/server";
-import { io } from "next/cache";
+import { TurnoverBoardData } from "@/widgets/turnover-board";
+import { Suspense } from "react";
 
-export default async function TurnoverPage() {
-  await io();
-  const supabase = await createClient();
-  const data = await getActiveLocations(supabase);
+type Props = {
+  searchParams: Promise<{ q: string; status?: string }>;
+};
+
+export default async function TurnoverPage({ searchParams }: Props) {
   return (
-    <section className="space-y-4 p-6">
+    <section className="space-y-4 p-2 md:p-4">
       <h1 className="text-xl font-semibold">Пошук оберту</h1>
-      <LocationCard location={data[0]} />
+      <Suspense
+        fallback={<p className="text-sm text-neutral-400">Завантаження...</p>}
+      >
+        <TurnoverBoardData searchParams={searchParams} />
+      </Suspense>
     </section>
   );
 }
