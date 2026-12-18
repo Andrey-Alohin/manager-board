@@ -31,3 +31,7 @@ export interface TypedTurnover extends Omit<
 }
 
 export type ActionResult = { error?: string };
+
+export type SnaphotRow = Database["public"]["Tables"]["daily_snapshots"]["Row"];
+export type MonthlyPlanRow =
+  Database["public"]["Tables"]["monthly_plans"]["Row"];
