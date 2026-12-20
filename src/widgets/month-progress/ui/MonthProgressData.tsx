@@ -5,6 +5,7 @@ import { currentMonthStart, todayKiyv } from "@/utils/lib/month";
 import { createClient } from "@/utils/supabase/server";
 import { MonthProgressBar } from "./MonthProgressBar";
 import { SaveSnapshotForm } from "@/features/snapeshot-save";
+import { AccordionItem } from "@/shared/ui/Accordion";
 
 export async function MonthProgressData() {
   const supabase = await createClient();
@@ -32,7 +33,7 @@ export async function MonthProgressData() {
   }
 
   const target = plan.target;
-  const pct = Math.round((forecast / target) * 100);
+  const pct = (forecast / target) * 100;
   const withPending = forecast + pending;
   const pctWithPending = Math.round((withPending / target) * 100);
   const isStale = last !== null && last.day !== today;
@@ -45,7 +46,7 @@ export async function MonthProgressData() {
             {forecast}{" "}
             <span className="text-base text-neutral-400">з {target}</span>
           </p>
-          <p className="text-lg">{pct}%</p>
+          <p className="text-lg">{pct.toPrecision(5)}%</p>
         </div>
 
         <MonthProgressBar
@@ -72,17 +73,22 @@ export async function MonthProgressData() {
         </div>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        <div className="space-y-2">
-          <h2 className="text-sm font-medium text-neutral-300">
-            Прогноз системи сьогодні
-          </h2>
+      <div className="space-y-3">
+        <AccordionItem
+          title="Прогноз системи сьогодні"
+          hint={last === null || isStale ? "Потрібно оновити" : undefined}
+          defaultOpen={last === null || isStale}
+          group="dashboard-forms"
+        >
           <SaveSnapshotForm lastValue={last?.system_forecast ?? null} />
-        </div>
-        <div className="space-y-2">
-          <h2 className="text-sm font-medium text-neutral-300">План місяця</h2>
+        </AccordionItem>
+        <AccordionItem
+          title="План місяця"
+          group="dashboard-forms"
+          hint="Press me!"
+        >
           <SetMonthlyPlanForm current={target} />
-        </div>
+        </AccordionItem>
       </div>
     </div>
   );
