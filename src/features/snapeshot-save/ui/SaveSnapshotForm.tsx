@@ -4,7 +4,7 @@ import { useAction } from "@/utils/hooks/useAction";
 import { FormEvent, useState } from "react";
 import { saveSnapshotAction } from "../api/saveSnapshotAction";
 
-export function SaveSnapshotFrom({ lastValue }: { lastValue: number | null }) {
+export function SaveSnapshotForm({ lastValue }: { lastValue: number | null }) {
   const { run, isPending, error } = useAction();
   const [saved, setSaved] = useState(false);
 

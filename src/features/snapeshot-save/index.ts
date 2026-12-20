@@ -1,1 +1,1 @@
-export { SaveSnapshotFrom } from "./ui/SaveSnapshotForm";
+export { SaveSnapshotForm } from "./ui/SaveSnapshotForm";
