@@ -1,7 +1,7 @@
 import type { Database } from "@/types/database.types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-export async function setMonthlyPlans(
+export async function setMonthlyPlan(
   supabase: SupabaseClient<Database>,
   month: string,
   target: number,
