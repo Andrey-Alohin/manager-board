@@ -15,3 +15,9 @@ export function nextMonthStart(month: string) {
     ? `${y + 1}-01-01`
     : `${y}-${String(m + 1).padStart(2, "0")}-01`;
 }
+
+export function todayKiyv(now = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kiyv" }).format(
+    now,
+  );
+}
