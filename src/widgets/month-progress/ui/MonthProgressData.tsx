@@ -56,11 +56,15 @@ export async function MonthProgressData() {
         />
 
         <div className="space-y-1 text-sm text-neutral-400">
-          <p>
-            Ще потенційно від обертів у роботі:{" "}
-            <b className="text-neutral-200">+{pending}</b>
-            {pending > 0 && ` → разом ${withPending} (${pctWithPending}%)`}
-          </p>
+          {pending !== 0 ? (
+            <p>
+              Ще потенційно від обертів у роботі:{" "}
+              <b className="text-neutral-200">+{pending}</b>
+              {pending > 0 && ` → разом ${withPending} (${pctWithPending}%)`}
+            </p>
+          ) : (
+            <p>Немає заявок на прикріплення</p>
+          )}
           <p>Ціль 105%: {Math.ceil(target * 1.05)}</p>
           {last === null && (
             <p className="text-amber-400">Знімків за цей місяць ще немає.</p>
