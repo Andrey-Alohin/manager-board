@@ -7,6 +7,6 @@ export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
     <textarea
       className={cn(baseStyle, "min-h-20 resize-y", className)}
       {...props}
-    ></textarea>
+    />
   );
 }
