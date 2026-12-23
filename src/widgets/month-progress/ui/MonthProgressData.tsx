@@ -17,7 +17,7 @@ export async function MonthProgressData() {
     getMonthlySnapshots(supabase, month),
     getPendingEstimate(supabase),
   ]);
-
+  console.log(snapshots);
   const last = snapshots[snapshots.length - 1] ?? null;
   const forecast = last?.system_forecast ?? 0;
 
