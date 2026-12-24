@@ -4,6 +4,8 @@ import type { LocationRow } from "@/entities/locations/index";
 import { useAction } from "@/utils/hooks/useAction";
 import { FormEvent, useState } from "react";
 import { updateLocationAction } from "../api/updateLocationAction";
+import { Input } from "@/shared/ui/fields";
+import { Button } from "@/shared/ui/Button";
 
 type Props = { location: LocationRow; onDone: () => void };
 
@@ -16,45 +18,45 @@ export function UpdateLoactionForm({ location, onDone }: Props) {
     e.preventDefault();
     run(() => updateLocationAction(location.id, { name, region }), onDone);
   }
-  const input =
-    "flex-1 rounded border border-neutral-600 bg-neutral-950 px-2 py-1 text-sm";
 
   return (
     <form
       onSubmit={handleSubmit}
       className="flex flex-wrap gap-2 rounded-lg border border-neutral-700 bg-neutral-900 p-3"
     >
-      <input
+      <Input
         type="text"
         value={region}
         onChange={(e) => setRegion(e.target.value)}
         placeholder="Регіон"
         disabled={isPending}
-        className={input}
       />
-      <input
+      <Input
         type="text"
         value={name}
         onChange={(e) => setName(e.target.value)}
         placeholder="Назва локації"
         disabled={isPending}
-        className={input}
       />
-      <button
+      <Button
+        variant="primary"
+        size="md"
         type="submit"
         disabled={isPending || !name.trim()}
-        className="rounded bg-white px-2.5 py-1 text-xs font-medium text-black disabled:opacity-50"
+        // className="rounded bg-white px-2.5 py-1 text-xs font-medium text-black disabled:opacity-50"
       >
         Зберегти
-      </button>
-      <button
+      </Button>
+      <Button
+        variant="secondary"
+        size="md"
         type="button"
         disabled={isPending}
         onClick={onDone}
-        className="text-sm text-neutral-400 hover:underline"
+        // className="text-sm text-neutral-400 hover:underline"
       >
         Скасувати
-      </button>
+      </Button>
       {error && (
         <p className="w-full text-xs text-red-400" role="alert">
           {error}
