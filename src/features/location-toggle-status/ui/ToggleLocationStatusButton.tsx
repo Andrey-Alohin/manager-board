@@ -3,6 +3,7 @@
 import type { LocationRow } from "@/entities/locations";
 import { useAction } from "@/utils/hooks/useAction";
 import { toggleLocationStatusAction } from "../api/toggleStatusAction";
+import { Button } from "@/shared/ui/Button";
 
 export function ToggleLocationStatusButton({
   location,
@@ -12,7 +13,8 @@ export function ToggleLocationStatusButton({
   const { run, isPending, error } = useAction();
   return (
     <>
-      <button
+      <Button
+        size="sm"
         type="button"
         disabled={isPending}
         onClick={() =>
@@ -20,10 +22,10 @@ export function ToggleLocationStatusButton({
             toggleLocationStatusAction(location.id, !location.is_active),
           )
         }
-        className="text-xs text-amber-400 hover:underline disabled:opacity-50"
+        className="text-xs text-amber-400 hover:bg-current/5"
       >
         {location.is_active ? "Вимкнути" : "Увімкнути"}
-      </button>
+      </Button>
       {error && (
         <span className="text-xs text-red-400" role="alert">
           {error}
